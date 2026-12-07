@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block page_title %}Tasks{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Tasks</h1>
+  <p>Filter the list or change a task's status. Changes are for demo only and reset on reload.</p>
+</div>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="filters" id="statusFilters">
+      <button class="chip active" data-filter="all">All <span id="count-all">{{ tasks|length }}</span></button>
+      <button class="chip" data-filter="To Do">To Do <span id="count-todo"></span></button>
+      <button class="chip" data-filter="In Progress">In Progress <span id="count-progress"></span></button>
+      <button class="chip" data-filter="Done">Done <span id="count-done"></span></button>
+    </div>
+    <div class="toolbar-right">
+      <input type="search" id="taskSearch" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="all">All priorities</option>
+        <option>High</option><option>Medium</option><option>Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table" id="taskTable">
+      <thead><tr><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th><th>Change status</th></tr></thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr data-status="{{ t.status }}" data-priority="{{ t.priority }}" data-name="{{ (t.name ~ ' ' ~ t.project)|lower }}">
+          <td><b>{{ t.name }}</b></td><td>{{ t.project }}</td>
+          <td><span class="badge p-{{ t.priority|lower }}">{{ t.priority }}</span></td>
+          <td><span class="badge status-badge">{{ t.status }}</span></td>
+          <td>{{ t.due }}</td>
+          <td>
+            <select class="status-select" aria-label="Status for {{ t.name }}">
+              {% for s in ['To Do', 'In Progress', 'Done'] %}
+              <option {{ 'selected' if s == t.status }}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="empty" id="emptyMsg" hidden>No tasks match your filters. Clear the search or choose another status.</p>
+  </div>
+</section>
+{% endblock %}

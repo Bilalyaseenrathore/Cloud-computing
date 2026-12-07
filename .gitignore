@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js, if applicable
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

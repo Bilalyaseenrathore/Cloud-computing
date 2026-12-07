@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block site %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Manage Projects. Complete Tasks. Achieve More.</h1>
+    <p>TaskFlow brings your projects, deadlines and team tasks into one clear workspace, so you always know what is done and what comes next.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('dashboard') }}">Get Started</a>
+      <a class="btn btn-ghost" href="{{ url_for('security') }}">How it is secured</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="mock">
+      <div class="mock-head"><span></span><span></span><span></span></div>
+      <div class="mock-row"><b>Website Redesign</b><em>72%</em></div>
+      <div class="bar"><i style="width:72%"></i></div>
+      <div class="mock-row"><b>Mobile App Launch</b><em>35%</em></div>
+      <div class="bar"><i style="width:35%"></i></div>
+      <div class="mock-row"><b>Cloud Migration</b><em>90%</em></div>
+      <div class="bar"><i style="width:90%"></i></div>
+      <div class="mock-task"><span class="badge s-done">Done</span> Launch EC2 instance</div>
+      <div class="mock-task"><span class="badge s-progress">In Progress</span> Build responsive navbar</div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Everything a small team needs</h2>
+  <div class="feature-grid">
+    <article class="card"><h3>Project overview</h3><p>See every project with its status, deadline and progress in one place.</p></article>
+    <article class="card"><h3>Task tracking</h3><p>Filter tasks by status or priority and update them in a click.</p></article>
+    <article class="card"><h3>Live dashboard</h3><p>Totals for projects, completed tasks and pending work at a glance.</p></article>
+    <article class="card"><h3>Protected access</h3><p>Dashboard, projects and tasks require HTTP Basic Authentication.</p></article>
+    <article class="card"><h3>Safe credentials</h3><p>Passwords live in environment variables, never inside the code.</p></article>
+    <article class="card"><h3>Responsive design</h3><p>Works on phones, tablets and desktop screens.</p></article>
+  </div>
+</section>
+{% endblock %}

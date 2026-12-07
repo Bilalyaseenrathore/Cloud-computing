@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Projects</h1>
+  <p>{{ projects|length }} projects in your workspace.</p>
+</div>
+<div class="project-grid">
+  {% for p in projects %}
+  <article class="card project">
+    <div class="project-top">
+      <h3>{{ p.name }}</h3>
+      <span class="badge st-{{ p.status|lower }}">{{ p.status }}</span>
+    </div>
+    <p class="muted">{{ p.description }}</p>
+    <div class="mock-row"><b>Progress</b><em>{{ p.progress }}%</em></div>
+    <div class="bar"><i style="width: {{ p.progress }}%"></i></div>
+    <div class="deadline">Deadline: <b>{{ p.deadline }}</b></div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

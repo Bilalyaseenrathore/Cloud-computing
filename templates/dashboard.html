@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Welcome back, {{ username }}</h1>
+  <p>Here is what is happening across your projects today.</p>
+</div>
+
+<div class="stat-grid">
+  <div class="card stat"><span class="stat-label">Total projects</span><strong>{{ stats.projects }}</strong></div>
+  <div class="card stat"><span class="stat-label">Total tasks</span><strong>{{ stats.tasks }}</strong></div>
+  <div class="card stat"><span class="stat-label">Completed tasks</span><strong class="c-green">{{ stats.completed }}</strong></div>
+  <div class="card stat"><span class="stat-label">Pending tasks</span><strong class="c-amber">{{ stats.pending }}</strong></div>
+</div>
+
+<div class="two-col">
+  <section class="card">
+    <h3 class="card-title">Project progress</h3>
+    {% for p in projects %}
+    <div class="progress-item">
+      <div class="mock-row"><b>{{ p.name }}</b><em>{{ p.progress }}%</em></div>
+      <div class="bar"><i style="width: {{ p.progress }}%"></i></div>
+      <small class="muted">Due {{ p.deadline }}</small>
+    </div>
+    {% endfor %}
+  </section>
+  <section class="card">
+    <h3 class="card-title">Recent task activity</h3>
+    <ul class="activity">
+      {% for a in activity %}
+      <li><span class="dot"></span><div>{{ a.text }}<small class="muted">{{ a.time }}</small></div></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="card">
+  <h3 class="card-title">Task management</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Task</th><th>Project</th><th>Priority</th><th>Status</th><th>Due</th></tr></thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td><b>{{ t.name }}</b></td><td>{{ t.project }}</td>
+          <td><span class="badge p-{{ t.priority|lower }}">{{ t.priority }}</span></td>
+          <td><span class="badge {{ 's-done' if t.status == 'Done' else 's-progress' if t.status == 'In Progress' else 's-todo' }}">{{ t.status }}</span></td>
+          <td>{{ t.due }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
